@@ -1,0 +1,551 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+    --bg-color: #05070a;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+
+    /* Element Categories Colors */
+    --clr-nonmetal: #4a90e2;
+    --clr-noble-gas: #a259ff;
+    --clr-alkali-metal: #ff5c5c;
+    --clr-alkaline-earth: #ff9f43;
+    --clr-metalloid: #20bf6b;
+    --clr-halogen: #f7b731;
+    --clr-post-transition: #45aaf2;
+    --clr-transition-metal: #eb3b5a;
+    --clr-actinide: #706fd3;
+    --clr-lanthanide: #474787;
+
+    --neon-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #1a202c 0%, #05070a 100%);
+    text-align: center;
+    padding: 2rem;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #4a90e2, #a259ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(74, 144, 226, 0.3));
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    max-width: 800px;
+    margin-bottom: 2rem;
+}
+
+.filter-container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 0.6rem 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover {
+    border-color: #4a90e2;
+    color: white;
+}
+
+.filter-btn.active {
+    background: #4a90e2;
+    border-color: #4a90e2;
+    color: white;
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.4);
+}
+
+.element.hidden {
+    opacity: 0.1;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+main {
+    padding: 4rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Periodic Table Grid */
+.table-container {
+    overflow-x: auto;
+    padding-bottom: 2rem;
+    margin-bottom: 4rem;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(18, minmax(60px, 1fr));
+    grid-template-rows: repeat(10, 75px);
+    gap: 8px;
+    min-width: 1200px;
+}
+
+.element {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 4px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(5px);
+}
+
+.element:hover {
+    transform: scale(1.15) translateY(-5px);
+    z-index: 10;
+    border-color: white;
+    box-shadow: 0 0 20px var(--category-color);
+    background: var(--category-color);
+}
+
+.element .number {
+    font-size: 0.7rem;
+    align-self: flex-start;
+    opacity: 0.8;
+}
+
+.element .symbol {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+}
+
+.element .name {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    text-align: center;
+}
+
+/* Scientist Section */
+.scientists-section {
+    margin-top: 6rem;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    border-left: 5px solid #4a90e2;
+    padding-left: 1.5rem;
+}
+
+.scientists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.scientist-card {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.scientist-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.scientist-img {
+    width: 100%;
+    height: 250px;
+    background: #1a202c;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    object-fit: cover;
+    border: 1px solid var(--glass-border);
+}
+
+.scientist-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.scientist-years {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.scientist-desc {
+    font-size: 0.95rem;
+    color: #cbd5e0;
+}
+
+/* Modal / Detail Panel */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #1a202c;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.detail-symbol {
+    font-size: 4rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--category-color);
+    border-radius: 20px;
+    box-shadow: 0 0 30px var(--category-color);
+}
+
+.detail-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.2rem;
+}
+
+.detail-category {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    color: var(--category-color);
+    font-weight: 700;
+}
+
+.detail-body p {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.stat-value {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.element {
+    animation: fadeIn 0.5s ease backwards;
+}
+
+/* Category Specific Styles */
+.nonmetal {
+    --category-color: var(--clr-nonmetal);
+}
+
+.noble-gas {
+    --category-color: var(--clr-noble-gas);
+}
+
+.alkali-metal {
+    --category-color: var(--clr-alkali-metal);
+}
+
+.alkaline-earth {
+    --category-color: var(--clr-alkaline-earth);
+}
+
+.metalloid {
+    --category-color: var(--clr-metalloid);
+}
+
+.halogen {
+    --category-color: var(--clr-halogen);
+}
+
+.post-transition {
+    --category-color: var(--clr-post-transition);
+}
+
+.transition-metal {
+    --category-color: var(--clr-transition-metal);
+}
+
+.actinide {
+    --category-color: var(--clr-actinide);
+}
+
+.lanthanide {
+    --category-color: var(--clr-lanthanide);
+}
+
+/* Game Styles */
+.game-controls {
+    margin-top: 3rem;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #20bf6b 0%, #0fb9b1 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(32, 191, 107, 0.3);
+    font-family: 'Outfit', sans-serif;
+}
+
+.action-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 15px 30px rgba(32, 191, 107, 0.4);
+}
+
+.game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem;
+    background: linear-gradient(to bottom, rgba(5, 7, 10, 0.95), transparent);
+    z-index: 100;
+    transition: all 0.5s ease;
+    display: flex;
+    justify-content: center;
+}
+
+.game-overlay.hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.game-content {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 2rem;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1000px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.clue-card {
+    flex: 1;
+}
+
+.clue-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+#current-clue {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+}
+
+.game-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.stat {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+#game-score {
+    color: #20bf6b;
+}
+
+.exit-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.exit-btn:hover {
+    background: #ff5c5c;
+    border-color: #ff5c5c;
+}
+
+/* Game Feedback Animations */
+.correct-guess {
+    animation: correctFlash 0.5s ease;
+    border-color: #20bf6b !important;
+    box-shadow: 0 0 30px #20bf6b !important;
+}
+
+.wrong-guess {
+    animation: wrongShake 0.4s ease;
+    border-color: #ff5c5c !important;
+    box-shadow: 0 0 30px #ff5c5c !important;
+}
+
+@keyframes correctFlash {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+        background-color: #20bf6b;
+    }
+}
+
+@keyframes wrongShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.feedback {
+    font-size: 0.9rem;
+    font-weight: 600;
+    height: 1.2rem;
+}
+
+.feedback.correct {
+    color: #20bf6b;
+}
+
+.feedback.wrong {
+    color: #ff5c5c;
+}

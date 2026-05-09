@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla Periódica Interactiva | Aprendizaje Dinámico</title>
+    <meta name="description" content="Explora la tabla periódica de los elementos y los científicos que la hicieron posible en esta aplicación educativa dinámica.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ELEMENTUM</h1>
+        <p class="subtitle">Explora los bloques fundamentales del universo y las mentes brillantes que descifraron sus secretos.</p>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" data-category="all">Todos</button>
+            <button class="filter-btn" data-category="nonmetal">No Metales</button>
+            <button class="filter-btn" data-category="noble-gas">Gases Nobles</button>
+            <button class="filter-btn" data-category="alkali-metal">Metales Alcalinos</button>
+            <button class="filter-btn" data-category="transition-metal">Metales de Transición</button>
+        </div>
+
+        <div class="game-controls">
+            <button id="start-game-btn" class="action-btn">🎮 Modo Juego</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="table-section">
+            <h2 class="section-title">Tabla Periódica</h2>
+            <div class="table-container">
+                <div class="periodic-table" id="periodic-table">
+                    <!-- Elements will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <section class="scientists-section">
+            <h2 class="section-title">Gigantes de la Química</h2>
+            <div class="scientists-grid" id="scientists-grid">
+                <!-- Scientists will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div class="modal" id="element-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div id="modal-details">
+                <!-- Details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Overlay -->
+    <div id="game-overlay" class="game-overlay hidden">
+        <div class="game-content">
+            <div class="clue-card">
+                <span class="clue-label">Desafío de Enlaces:</span>
+                <p id="current-clue">¡Prepárate!</p>
+            </div>
+            <div class="game-stats">
+                <div class="stat">Puntos: <span id="game-score">0</span></div>
+                <div id="game-feedback" class="feedback"></div>
+                <button id="exit-game-btn" class="exit-btn">Finalizar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
